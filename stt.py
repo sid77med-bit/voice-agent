@@ -13,9 +13,11 @@ def transcribe(filename : str) -> str:
     with open(filename, "rb") as file:
         transcription = client.audio.transcriptions.create(
             file=(filename, file.read()),
-            model="whisper-large-v3",
+            model="whisper-large-v3-turbo",
             response_format="json",
             temperature=0.0,
         )
     return transcription.text
 
+if __name__=="__main__":
+    print(transcribe("./records/output.mp3"))
